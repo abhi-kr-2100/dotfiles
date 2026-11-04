@@ -262,7 +262,6 @@ in
     skills
     smile
     steam
-    steam-run
     wl-clipboard
   ];
 }
