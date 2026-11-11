@@ -175,6 +175,8 @@ in
     enableNushellIntegration = true;
   };
 
+  programs.foliate.enable = true;
+
   programs.helix = {
     enable = true;
     settings = {
@@ -255,13 +257,14 @@ in
 
   programs.ripgrep.enable = true;
 
+  programs.zed-editor.enable = true;
+
   home.packages = with pkgs; [
     devin-cli
     fira-code
     gnomeExtensions.copyous
     skills
     smile
-    steam
     wl-clipboard
   ];
 }
