@@ -277,7 +277,6 @@ in
   programs.zed-editor.enable = true;
 
   home.packages = with pkgs; [
-    devin-cli
     fira-code
     gnomeExtensions.copyous
     skills
