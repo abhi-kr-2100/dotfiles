@@ -35,6 +35,7 @@ in
     "org/gnome/desktop/input-sources" = {
       xkb-options = [ "compose:rctrl" ];
     };
+
     "org/gnome/desktop/wm/keybindings" = {
       switch-applications = [ ];
       switch-applications-backward = [ ];
@@ -259,6 +260,19 @@ in
   };
 
   programs.ripgrep.enable = true;
+
+  programs.yt-dlp = {
+    enable = true;
+    settings = {
+      embed-metadata = true;
+      embed-thumbnail = true;
+      embed-chapters = true;
+      embed-subs = true;
+      sub-langs = "all";
+      downloader = "aria2c";
+      downloader-args = "aria2c:'-c -x8 -s8 -k1M'";
+    };
+  };
 
   programs.zed-editor.enable = true;
 
