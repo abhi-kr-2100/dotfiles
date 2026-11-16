@@ -29,7 +29,7 @@
   services.displayManager.gdm.enable = true;
   services.desktopManager.gnome.enable = true;
   services.xserver.xkb = {
-    options = "compose:ins";
+    options = "compose:rctrl";
     layout = "us";
     variant = "";
   };
@@ -97,6 +97,7 @@
       settings.main = {
         rightalt = "backspace";
         capslock = "leftshift";
+        rightcontrol = "rightcontrol";
       };
     };
   };

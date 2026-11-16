@@ -32,6 +32,9 @@ in
   home.file.".local/share/copyous@boerdereinar.dev/highlight.min.js".source = highlightJs;
 
   dconf.settings = {
+    "org/gnome/desktop/input-sources" = {
+      xkb-options = [ "compose:rctrl" ];
+    };
     "org/gnome/desktop/wm/keybindings" = {
       switch-applications = [ ];
       switch-applications-backward = [ ];
