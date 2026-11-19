@@ -88,7 +88,7 @@
     ];
   };
 
-  programs.gamemode.enable = true;
+  programs.vlc.enable = true;
 
   services.keyd = {
     enable = true;
@@ -128,8 +128,10 @@
       gnome-tour
       gnome-user-docs
       gnome-weather
+      showtime
       simple-scan
       snapshot
+      totem
       xterm
     ]
   );
