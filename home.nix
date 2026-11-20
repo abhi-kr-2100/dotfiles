@@ -128,6 +128,17 @@ in
 
   programs.antigravity-cli.enable = true;
 
+  programs.aria2 = {
+    enable = true;
+    settings = {
+      continue = true;
+      max-concurrent-downloads = 5;
+      max-connection-per-server = 16;
+      min-split-size = "10M";
+      split = 16;
+    };
+  };
+
   programs.carapace = {
     enable = true;
     enableNushellIntegration = true;
