@@ -42,6 +42,11 @@ in
 
       switch-windows = [ "<Alt>Tab" ];
       switch-windows-backward = [ "<Shift><Alt>Tab" ];
+
+      switch-to-workspace-left = [ "<Shift><Super>Tab" ];
+      switch-to-workspace-right = [ "<Super>Tab" ];
+      switch-to-workspace-down = [ ];
+      switch-to-workspace-up = [ ];
     };
 
     "org/gnome/settings-daemon/plugins/media-keys" = {
