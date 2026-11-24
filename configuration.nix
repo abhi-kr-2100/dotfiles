@@ -88,6 +88,7 @@
     ];
   };
 
+  programs.localsend.enable = true;
   programs.vlc.enable = true;
 
   services.keyd = {
