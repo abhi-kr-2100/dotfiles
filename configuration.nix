@@ -1,9 +1,44 @@
-{ pkgs, ... }:
+{ inputs, lib, pkgs, ... }:
 
 {
   imports = [
     ./hardware-configuration.nix
+    inputs.impermanence.nixosModules.impermanence
   ];
+
+  fileSystems."/" = lib.mkForce {
+    device = "none";
+    fsType = "tmpfs";
+    options = [ "defaults" "mode=755" "size=25%" ];
+  };
+
+  fileSystems."/persist" = {
+    device = "/dev/disk/by-uuid/f312d856-d9de-4eb3-979b-7c22b9972034";
+    fsType = "ext4";
+    neededForBoot = true;
+  };
+
+  fileSystems."/nix" = {
+    device = "/persist/nix";
+    fsType = "none";
+    options = [ "bind" ];
+    neededForBoot = true;
+    depends = [ "/persist" ];
+  };
+
+  environment.persistence."/persist" = {
+    hideMounts = true;
+    directories = [
+      { directory = "/var/lib/nixos"; user = "root"; group = "root"; mode = "0755"; }
+    ];
+    files = [ "/etc/machine-id" ];
+  };
+
+  services.journald.settings.Journal = {
+    Storage = "volatile";
+    RuntimeMaxUse = "100M";
+  };
+  systemd.coredump.settings.Coredump.MaxUse = "100M";
 
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
@@ -61,9 +96,11 @@
     "fs.inotify.max_user_watches" = 10485760;
   };
 
+  users.mutableUsers = false;
   users.users.abhi = {
     isNormalUser = true;
     description = "Abhishek Kumar";
+    hashedPasswordFile = "/persist/passwords/abhi";
     shell = pkgs.nushell;
     extraGroups = [
       "docker"
