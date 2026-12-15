@@ -102,6 +102,10 @@ in
         copyous.extensionUuid
       ];
     };
+
+    "org/gnome/shell/extensions/copyous" = {
+      database-backend = "json";
+    };
   };
 
   programs.anki = {
