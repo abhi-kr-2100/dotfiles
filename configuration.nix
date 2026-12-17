@@ -75,9 +75,7 @@
 
   nixpkgs.config.allowUnfree = true;
 
-  virtualisation.docker.enable = true;
   networking.nftables.enable = true;
-  virtualisation.waydroid.enable = true;
 
   programs.dconf.enable = true;
 

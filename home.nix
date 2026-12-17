@@ -179,15 +179,11 @@ in
     };
   };
 
-  programs.cursor.enable = true;
-
   programs.direnv = {
     enable = true;
     nix-direnv.enable = true;
     enableNushellIntegration = true;
   };
-
-  programs.foliate.enable = true;
 
   programs.helix = {
     enable = true;
@@ -260,8 +256,6 @@ in
     };
   };
 
-  programs.kiro-cli.enable = true;
-
   programs.nix-your-shell = {
     enable = true;
     enableNushellIntegration = true;
@@ -282,12 +276,9 @@ in
     };
   };
 
-  programs.zed-editor.enable = true;
-
   home.packages = with pkgs; [
     fira-code
     gnomeExtensions.copyous
-    skills
     smile
     wl-clipboard
   ];
