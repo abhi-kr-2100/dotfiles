@@ -122,6 +122,9 @@
     extensions = [
       "ddkjiahejlhfcafbddmgiahcphecmpfh;https://clients2.google.com/service/update2/crx" # uBlock Origin Lite
     ];
+    extraOpts = {
+      MetricsReportingEnabled = false;
+    };
   };
 
   programs.localsend.enable = true;
