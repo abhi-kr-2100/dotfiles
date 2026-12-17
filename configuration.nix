@@ -30,6 +30,7 @@
     hideMounts = true;
     directories = [
       { directory = "/var/lib/nixos"; user = "root"; group = "root"; mode = "0755"; }
+      { directory = "/etc/NetworkManager/system-connections"; user = "root"; group = "root"; mode = "0700"; }
     ];
     files = [ "/etc/machine-id" ];
   };
