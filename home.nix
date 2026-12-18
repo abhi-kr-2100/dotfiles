@@ -212,6 +212,7 @@ in
       "github.com" = {
         git_protocol = "https";
         user = "abhi-kr-2100";
+        users."abhi-kr-2100" = { };
       };
     };
     settings = {
