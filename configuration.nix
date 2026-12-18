@@ -46,6 +46,7 @@
         directories = [
           { directory = ".config/google-chrome/Default"; mode = "0700"; }
           { directory = ".dotfiles"; mode = "0755"; }
+          { directory = ".local/share/Anki2/User 1"; mode = "0700"; }
           { directory = ".local/share/keyrings"; mode = "0700"; }
           { directory = "Desktop"; mode = "0755"; }
           { directory = "Documents"; mode = "0755"; }
