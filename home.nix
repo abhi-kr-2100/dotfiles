@@ -22,23 +22,6 @@ in
 
   ###################################################################
 
-  home.persistence."/persist" = {
-    hideMounts = true;
-    allowTrash = true;
-    directories = [
-      { directory = ".config/google-chrome/Default"; mode = "0700"; }
-      { directory = ".dotfiles"; mode = "0755"; }
-      { directory = ".local/share/keyrings"; mode = "0700"; }
-      { directory = "Desktop"; mode = "0755"; }
-      { directory = "Documents"; mode = "0755"; }
-      { directory = "Downloads"; mode = "0755"; }
-      { directory = "Music"; mode = "0755"; }
-      { directory = "Pictures"; mode = "0755"; }
-      { directory = "Projects"; mode = "0755"; }
-      { directory = "Videos"; mode = "0755"; }
-    ];
-  };
-
   xdg.terminal-exec = {
     enable = true;
     settings = {
