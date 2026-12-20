@@ -120,6 +120,21 @@
     ];
   };
 
+  systemd.services."systemd-backlight@backlight:intel_backlight" = {
+    overrideStrategy = "asDropin";
+    restartIfChanged = false;
+    serviceConfig = {
+      ExecStart = [
+        ""
+        (pkgs.writeShellScript "set-max-backlight" ''
+          ${pkgs.coreutils}/bin/cat /sys/class/backlight/intel_backlight/max_brightness > /sys/class/backlight/intel_backlight/brightness
+        '')
+      ];
+      ExecStop = [ "" ];
+      StateDirectory = [ "" ];
+    };
+  };
+
   boot.kernel.sysctl = {
     "fs.inotify.max_user_watches" = 10485760;
   };

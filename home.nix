@@ -108,6 +108,20 @@ in
     };
   };
 
+  systemd.user.services.set-initial-volume = {
+    Unit = {
+      After = [ "wireplumber.service" ];
+      Wants = [ "wireplumber.service" ];
+    };
+    Service = {
+      ExecStartPre = "${pkgs.wireplumber}/bin/wpctl set-mute @DEFAULT_AUDIO_SINK@ 1";
+      ExecStart = "${pkgs.wireplumber}/bin/wpctl set-volume @DEFAULT_AUDIO_SINK@ 1.0";
+      Restart = "on-failure";
+      RestartSec = 1;
+    };
+    Install.WantedBy = [ "graphical-session.target" ];
+  };
+
   programs.anki = {
     enable = true;
     language = "en_US";
