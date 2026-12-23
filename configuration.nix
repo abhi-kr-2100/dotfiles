@@ -155,6 +155,22 @@
 
   nixpkgs.config.allowUnfree = true;
 
+  # Workaround for nixpkgs anki 26.11 omitting meteorjson from UV_FIND_LINKS
+  # after python3Packages.orjson became a shim depending on meteorjson.
+  nixpkgs.overlays = [
+    (final: prev: {
+      anki = prev.anki.overrideAttrs (old: {
+        env = old.env // {
+          UV_FIND_LINKS = final.runCommand "uv-wheels-with-meteorjson" { } ''
+            mkdir -p $out
+            ln -s ${old.env.UV_FIND_LINKS}/* $out/
+            ln -s ${prev.anki.python.pkgs.meteorjson.dist}/*.whl $out/
+          '';
+        };
+      });
+    })
+  ];
+
   networking.nftables.enable = true;
 
   programs.dconf.enable = true;
