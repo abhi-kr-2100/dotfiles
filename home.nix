@@ -297,6 +297,7 @@ in
     fira-code
     gnomeExtensions.copyous
     smile
+    umu-launcher
     wl-clipboard
   ];
 }

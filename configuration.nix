@@ -51,6 +51,7 @@
           { directory = "Desktop"; mode = "0755"; }
           { directory = "Documents"; mode = "0755"; }
           { directory = "Downloads"; mode = "0755"; }
+          { directory = "Games"; mode = "0755"; }
           { directory = "Music"; mode = "0755"; }
           { directory = "Pictures"; mode = "0755"; }
           { directory = "Projects"; mode = "0755"; }
