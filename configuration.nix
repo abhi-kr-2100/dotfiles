@@ -38,6 +38,7 @@
       ];
       files = [
         { file = "/etc/machine-id"; inInitrd = true; }
+        { file = "/passwords/abhi"; }
       ];
       users.abhi = {
         commonMountOptions = [
